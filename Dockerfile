@@ -1,11 +1,12 @@
 # create image and install dependencies
-FROM ubuntu:24.04
-RUN apt-get update
-RUN apt-get install -y curl jq
-RUN apt-get upgrade -y
+FROM ubuntu:26.04
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl jq \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 
-# install zScan script
-COPY zScan_v1.sh /usr/local/bin
-RUN chmod +x /usr/local/bin/zScan_v1.sh
+COPY --chmod=755 zScan_v1.sh /usr/local/bin/zScan_v1.sh
+
+WORKDIR /harness
 
 ENTRYPOINT [ "/usr/local/bin/zScan_v1.sh" ]
